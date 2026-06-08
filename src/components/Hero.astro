@@ -4,11 +4,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
 }
-const {
-  text = "NØRREBRO SPÄTI",
-  image = "/img/englelogo.png",
-  imageAlt = "Kiosk",
-} = Astro.props;
+const { text = "NØRREBRO SPÄTI", image = "/img/englelogo.webp", imageAlt = "Kiosk" } = Astro.props;
 const rows = Array.from({ length: 17 });
 ---
 
@@ -29,9 +25,7 @@ const rows = Array.from({ length: 17 });
 
 <script>
   const section = document.querySelector<HTMLElement>(".hero")!;
-  const allRows = Array.from(
-    document.querySelectorAll<HTMLElement>(".hero-row"),
-  );
+  const allRows = Array.from(document.querySelectorAll<HTMLElement>(".hero-row"));
 
   const STEP = 160;
   const HOLD = 2200;
@@ -107,13 +101,13 @@ const rows = Array.from({ length: 17 });
     position: absolute;
     top: 50%;
     left: 50%;
-    translate: -50% -50%;
+    translate: -50% calc(-50% + 80px);
     z-index: 10;
     pointer-events: none;
   }
 
   .kiosk-logo {
-    width: clamp(200px, 45vw, 500px);
+    width: clamp(125px, 45vw, 500px);
     height: auto;
     display: block;
   }
