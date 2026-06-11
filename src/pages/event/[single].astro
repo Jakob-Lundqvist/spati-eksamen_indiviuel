@@ -127,10 +127,12 @@ const specialEvents = allEvents
             <div class="field">
               <label for="navn">navn</label>
               <input type="text" id="navn" name="navn" required />
+              <span class="field-error" id="navn-error">skriv dit navn</span>
             </div>
             <div class="field">
               <label for="email">email</label>
               <input type="email" id="email" name="email" required />
+              <span class="field-error" id="email-error">skriv din email</span>
             </div>
             <div class="field">
               <label for="deltagere">deltagere</label>
@@ -405,6 +407,21 @@ const specialEvents = allEvents
     border-color: var(--color-green);
   }
 
+  .field input.invalid {
+    border-color: #e00;
+  }
+
+  .field-error {
+    display: none;
+    font-size: 0.75rem;
+    color: #e00;
+    font-family: "roboto", sans-serif;
+  }
+
+  .field-error.visible {
+    display: block;
+  }
+
   .btn-submit {
     -webkit-appearance: none;
     appearance: none;
@@ -510,5 +527,57 @@ const specialEvents = allEvents
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") close();
+  });
+
+  const form = document.getElementById("tilmeld-form") as HTMLFormElement;
+  const navnInput = document.getElementById("navn") as HTMLInputElement;
+  const emailInput = document.getElementById("email") as HTMLInputElement;
+  const navnError = document.getElementById("navn-error")!;
+  const emailError = document.getElementById("email-error")!;
+
+  function validate() {
+    let valid = true;
+
+    if (!navnInput.value.trim()) {
+      navnInput.classList.add("invalid");
+      navnError.classList.add("visible");
+      valid = false;
+    } else {
+      navnInput.classList.remove("invalid");
+      navnError.classList.remove("visible");
+    }
+
+    const emailOk = emailInput.value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value);
+    if (!emailOk) {
+      emailInput.classList.add("invalid");
+      emailError.classList.add("visible");
+      emailError.textContent = emailInput.value.trim() ? "ugyldig email" : "skriv din email";
+      valid = false;
+    } else {
+      emailInput.classList.remove("invalid");
+      emailError.classList.remove("visible");
+    }
+
+    return valid;
+  }
+
+  navnInput.addEventListener("input", () => {
+    if (navnInput.value.trim()) {
+      navnInput.classList.remove("invalid");
+      navnError.classList.remove("visible");
+    }
+  });
+
+  emailInput.addEventListener("input", () => {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+      emailInput.classList.remove("invalid");
+      emailError.classList.remove("visible");
+    }
+  });
+
+  form.addEventListener("submit", (e) => {
+    if (!validate()) {
+      e.preventDefault();
+    }
   });
 </script>
